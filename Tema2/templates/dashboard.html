@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ganadera El Pastizal - Venta de Lotes</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <a href="/" class="nav-logo">Ganadera El Pastizal</a>
+        <ul class="nav-menu">
+          <li><a href="#catalogo">Catálogo</a></li>
+
+          <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+
+          <li><a href="#contacto">Solicitar Info</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="container">
+        <h1>Calidad Genética Garantizada</h1>
+        <p>Venta de lotes vacunos seleccionados. Mejoramos su hato.</p>
+        <a href="#catalogo" class="btn btn-primary">Ver Lotes Disponibles</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="catalogo" class="card-section">
+        <h2>Lotes Disponibles</h2>
+        <div class="card-container">
+          {% for lote in lotes %}
+          <div class="card">
+            <img
+              src="{{ url_for('static', filename='img/' + lote.img) }}"
+              alt="{{ lote.categoria }}"
+              class="card-img"
+            />
+
+            <h3>{{ lote.categoria }}</h3>
+            <p class="description">{{ lote.descripcion }}</p>
+            <ul class="details">
+              <li><strong>Cantidad:</strong> {{ lote.cantidad }} cabezas</li>
+              <li><strong>Precio ref:</strong> {{ lote.precio }}</li>
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="contacto" class="subscribe-section card">
+        <h2>Solicitar más Información</h2>
+        <p>¿Interesado en algún lote? Déjanos tus datos y te contactaremos.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+          <div class="flash-message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %} {% endwith %}
+
+        <form
+          action="{{ url_for('subscribe') }}"
+          method="POST"
+          class="subscribe-form"
+        >
+          <div class="form-group">
+            <label for="nombre_apellido">Nombre y Apellido:</label>
+            <input
+              type="text"
+              id="nombre_apellido"
+              name="nombre_apellido"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="correo">Correo Electrónico:</label>
+            <input type="email" id="correo" name="correo" required />
+          </div>
+          <div class="form-group">
+            <label for="cel">Celular:</label>
+            <input type="text" id="cel" name="cel" required />
+          </div>
+          <div class="form-group">
+            <label for="horario">Horario para llamar:</label>
+            <input
+              type="text"
+              id="horario"
+              name="horario"
+              placeholder="Ej: 14:00 - 18:00"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Enviar Solicitud
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2025 Ganadera El Pastizal.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Ganadera El Pastizal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-logo">Ganadera El Pastizal</a>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('dashboard') }}#catalogo">Catálogo</a></li>
+                <li><a href="{{ url_for('nosotros') }}">Nosotros</a></li>
+                <li><a href="{{ url_for('dashboard') }}#contacto">Solicitar Info</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: 3rem 0;">
+        <div class="container">
+            <h1>Tradición y Genética</h1>
+            <p>Conozca la historia detrás de la mejor producción ganadera.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="card-section">
+            <div class="card" style="text-align: left; padding: 2rem;">
+                <h2>Nuestra Historia</h2>
+                <p>
+                    Fundada en el corazón de la región ganadera, <strong>Ganadera El Pastizal</strong> se ha dedicado por más de 20 años a la cría y mejoramiento genético de razas vacunas de alta calidad. 
+                    Comenzamos como un emprendimiento familiar y hoy somos referentes en la provisión de terneros, novillos y reproductores para el mercado nacional.
+                </p>
+                <br>
+                <h3>Misión</h3>
+                <p>
+                    Proveer genética bovina superior, garantizando la sanidad y el bienestar animal, para maximizar la rentabilidad de nuestros clientes productores.
+                </p>
+                <br>
+                <h3>Nuestros Valores</h3>
+                <ul style="margin-left: 20px; list-style-type: disc;">
+                    <li>Compromiso con la calidad sanitaria.</li>
+                    <li>Respeto por el medio ambiente y el bienestar animal.</li>
+                    <li>Transparencia en cada transacción.</li>
+                </ul>
+                
+                <br><br>
+                <div style="text-align: center;">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Volver al Catálogo</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Ganadera El Pastizal.</p>
+    </footer>
+
+</body>
+</html>
